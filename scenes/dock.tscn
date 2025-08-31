@@ -1,0 +1,97 @@
+[gd_scene load_steps=8 format=3 uid="uid://biuxsaylac15"]
+
+[ext_resource type="PackedScene" uid="uid://5piqo0r5bq7y" path="res://scenes/underwater.tscn" id="1_0n4n6"]
+[ext_resource type="Script" uid="uid://d42lvveynd7s" path="res://scripts/scene/dock.gd" id="1_gm2c5"]
+[ext_resource type="Texture2D" uid="uid://bcfce45mouxbt" path="res://images/coins.png" id="1_uvgon"]
+[ext_resource type="FontFile" uid="uid://c7nbktt6ofn8h" path="res://text/mainfont.ttf" id="2_0n4n6"]
+[ext_resource type="Texture2D" uid="uid://brxt0x2be5v1f" path="res://images/background.png" id="5_oqimr"]
+[ext_resource type="Script" uid="uid://dn03b3aimn01" path="res://scripts/common/audio_manager.gd" id="7_bfqn5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oqimr"]
+font = ExtResource("2_0n4n6")
+font_size = 64
+outline_size = 32
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Dock" type="Node2D"]
+script = ExtResource("1_gm2c5")
+
+[node name="Underwater" parent="." instance=ExtResource("1_0n4n6")]
+
+[node name="DockLayer" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Background" type="Sprite2D" parent="DockLayer"]
+position = Vector2(640, 288)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("5_oqimr")
+
+[node name="Dive" type="Button" parent="DockLayer"]
+offset_left = 800.0
+offset_top = 416.0
+offset_right = 1120.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("2_0n4n6")
+theme_override_font_sizes/font_size = 128
+text = "Dive"
+
+[node name="DayCount" type="Label" parent="DockLayer"]
+offset_right = 384.0
+offset_bottom = 128.0
+text = "Day 1/7"
+label_settings = SubResource("LabelSettings_oqimr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeOxygen" type="Button" parent="DockLayer"]
+offset_left = 128.0
+offset_top = 288.0
+offset_right = 416.0
+offset_bottom = 416.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_0n4n6")
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Upgrade Oxygen"
+
+[node name="UpgradeReroll" type="Button" parent="DockLayer"]
+offset_left = 128.0
+offset_top = 448.0
+offset_right = 416.0
+offset_bottom = 576.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_0n4n6")
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "+1 Reroll"
+
+[node name="MoneyGUI" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="MoneyCounter" type="TextureRect" parent="MoneyGUI"]
+offset_left = 608.0
+offset_right = 736.0
+offset_bottom = 128.0
+texture = ExtResource("1_uvgon")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MoneyGUI/MoneyCounter"]
+layout_mode = 0
+offset_left = -202.0
+offset_top = 34.0
+offset_right = -7.0
+offset_bottom = 108.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("2_0n4n6")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+autoplay = true
+script = ExtResource("7_bfqn5")
+
+[connection signal="pressed" from="DockLayer/Dive" to="." method="_on_dive_pressed"]
+[connection signal="pressed" from="DockLayer/UpgradeOxygen" to="." method="_on_upgrade_oxygen_pressed"]
+[connection signal="pressed" from="DockLayer/UpgradeReroll" to="." method="_on_upgrade_reroll_pressed"]

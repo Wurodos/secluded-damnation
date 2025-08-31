@@ -1,0 +1,220 @@
+[gd_scene load_steps=12 format=3 uid="uid://5piqo0r5bq7y"]
+
+[ext_resource type="Script" uid="uid://m3ln1t6rg5v" path="res://scripts/scene/underwater.gd" id="1_d5gag"]
+[ext_resource type="Texture2D" uid="uid://ojksoiot0ym2" path="res://images/submarine.png" id="1_whmo1"]
+[ext_resource type="Script" uid="uid://cndhtiurlgo4t" path="res://scripts/common/movable_camera.gd" id="2_fam56"]
+[ext_resource type="Texture2D" uid="uid://thacypj7ocjg" path="res://images/1.png" id="3_ci3s7"]
+[ext_resource type="Script" uid="uid://b8qcp3y2ojojl" path="res://scripts/underwater/map.gd" id="3_mnc1a"]
+[ext_resource type="Texture2D" uid="uid://btrte3cfrvwu1" path="res://images/arrow.png" id="4_6nv6m"]
+[ext_resource type="Script" uid="uid://dvvhdkqifcvgf" path="res://scripts/underwater/dice.gd" id="4_bsoto"]
+[ext_resource type="FontFile" uid="uid://c7nbktt6ofn8h" path="res://text/mainfont.ttf" id="6_otqff"]
+[ext_resource type="Script" uid="uid://bthc07r4j510x" path="res://scripts/underwater/choice.gd" id="9_fb5ea"]
+[ext_resource type="Texture2D" uid="uid://b066xbj6el0ub" path="res://images/bubbles.png" id="10_6nv6m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6nv6m"]
+font = ExtResource("6_otqff")
+font_size = 32
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Underwater" type="Node2D"]
+script = ExtResource("1_d5gag")
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("limiter")]
+script = ExtResource("2_fam56")
+limiter = NodePath("../World/Submarine/CameraLimiter")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Map" type="Node2D" parent="World"]
+script = ExtResource("3_mnc1a")
+min_branch_dist = 3
+max_branch_dist = 10
+min_depth = 10
+max_depth = 30
+
+[node name="Arrow" type="Sprite2D" parent="World/Map"]
+position = Vector2(1.35525e-20, -256)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6nv6m")
+
+[node name="Submarine" type="Sprite2D" parent="World"]
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("1_whmo1")
+
+[node name="CameraLimiter" type="Node2D" parent="World/Submarine"]
+position = Vector2(0, 597.333)
+
+[node name="GUI" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="GUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Dice" type="ColorRect" parent="GUI/UI"]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 64.0
+offset_right = 1248.0
+offset_bottom = 416.0
+scale = Vector2(0.7, 0.7)
+color = Color(0, 0, 0, 0.517647)
+script = ExtResource("4_bsoto")
+
+[node name="Die1" type="TextureButton" parent="GUI/UI/Dice"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 160.0
+offset_bottom = 160.0
+focus_mode = 0
+texture_normal = ExtResource("3_ci3s7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Die2" type="TextureButton" parent="GUI/UI/Dice"]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 32.0
+offset_right = 352.0
+offset_bottom = 160.0
+focus_mode = 0
+texture_normal = ExtResource("3_ci3s7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Die3" type="TextureButton" parent="GUI/UI/Dice"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 192.0
+offset_right = 256.0
+offset_bottom = 320.0
+focus_mode = 0
+texture_normal = ExtResource("3_ci3s7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Roll" type="Button" parent="GUI/UI/Dice"]
+layout_mode = 0
+offset_top = 384.0
+offset_right = 384.0
+offset_bottom = 448.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_otqff")
+theme_override_font_sizes/font_size = 32
+text = "Roll"
+
+[node name="Reroll" type="Button" parent="GUI/UI/Dice"]
+layout_mode = 0
+offset_top = 457.143
+offset_right = 384.0
+offset_bottom = 521.143
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_otqff")
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Reroll (0 left)"
+
+[node name="OxygenCounter" type="TextureRect" parent="GUI/UI"]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 288.0
+offset_bottom = 128.0
+texture = ExtResource("10_6nv6m")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="GUI/UI/OxygenCounter"]
+layout_mode = 0
+offset_left = -202.0
+offset_top = 34.0
+offset_right = -7.0
+offset_bottom = 108.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("6_otqff")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 2
+
+[node name="Choice" type="ColorRect" parent="GUI/UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.635294)
+script = ExtResource("9_fb5ea")
+
+[node name="Keep" type="Button" parent="GUI/UI/Choice"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 224.0
+offset_right = 736.0
+offset_bottom = 320.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_otqff")
+theme_override_font_sizes/font_size = 32
+text = "Keep going down"
+
+[node name="Right" type="Button" parent="GUI/UI/Choice"]
+visible = false
+layout_mode = 0
+offset_left = 448.0
+offset_top = 352.0
+offset_right = 736.0
+offset_bottom = 448.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_otqff")
+theme_override_font_sizes/font_size = 32
+text = "Pivot"
+
+[node name="DirectionToggle" type="Button" parent="GUI/UI"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 512.0
+offset_right = 768.0
+offset_bottom = 576.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("6_otqff")
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+text = "Going: DOWN"
+
+[node name="Label" type="Label" parent="GUI/UI"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 384.0
+offset_right = 320.0
+offset_bottom = 576.0
+text = "Tip: Move your camera by holding and dragging left mouse button."
+label_settings = SubResource("LabelSettings_6nv6m")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="BG" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+color = Color(0.452537, 0.403322, 0.985438, 1)
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="GUI/UI/Dice/Roll" to="GUI/UI/Dice" method="_on_roll_pressed"]
+[connection signal="pressed" from="GUI/UI/Dice/Reroll" to="GUI/UI/Dice" method="_on_roll_pressed" binds= [true]]
+[connection signal="pressed" from="GUI/UI/Choice/Keep" to="GUI/UI/Choice" method="_on_keep_pressed"]
+[connection signal="pressed" from="GUI/UI/Choice/Right" to="GUI/UI/Choice" method="_on_right_pressed"]
+[connection signal="pressed" from="GUI/UI/DirectionToggle" to="." method="_on_direction_toggle_pressed"]

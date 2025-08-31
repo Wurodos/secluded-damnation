@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cykafmqw1v08x"]
+
+[ext_resource type="Texture2D" uid="uid://drhsubo0m8jwm" path="res://images/node.png" id="1_5n5xi"]
+[ext_resource type="Script" uid="uid://dhe1k0vjomcwt" path="res://scripts/underwater/step.gd" id="2_ec3si"]
+
+[node name="Node" type="Sprite2D"]
+scale = Vector2(0.2, 0.18)
+texture = ExtResource("1_5n5xi")
+script = ExtResource("2_ec3si")
